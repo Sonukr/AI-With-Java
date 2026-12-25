@@ -1,6 +1,8 @@
 package com.dec.ai.entity;
 
+import com.dec.ai.service.constants.UserStatus;
 import jakarta.persistence.*;
+import java.util.UUID;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -12,6 +14,9 @@ public class Users {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false, unique = true, updatable = false)
+    private UUID uuid = UUID.randomUUID();
+
     @Column(unique = true, nullable = false)
     private String email;
 
@@ -20,4 +25,8 @@ public class Users {
 
     @Column(nullable = false)
     private String role = "USER";
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private UserStatus status = UserStatus.ACTIVE;
 }

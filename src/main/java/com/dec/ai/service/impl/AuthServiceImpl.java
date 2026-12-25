@@ -32,7 +32,7 @@ public class AuthServiceImpl implements AuthService {
         user.setPassword(passwords.encode(request.password()));
         users.save(user);
         log.info("User registered, id={}", user.getId());
-        return new UserResponse(user.getId(), user.getEmail(), user.getRole());
+        return new UserResponse(user.getUuid(), user.getEmail(), user.getRole(), user.getStatus().name());
     }
 
     @Override

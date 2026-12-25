@@ -1,3 +1,5 @@
 package com.dec.ai.service.dto;
 
-public record UserResponse(Long id, String email, String role) {}
+import java.util.UUID;
+
+public record UserResponse(UUID uuid, String email, String role, String status) {}
