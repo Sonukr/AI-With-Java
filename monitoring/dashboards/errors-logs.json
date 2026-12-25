@@ -1,0 +1,74 @@
+{
+  "uid": "errors-logs",
+  "title": "Errors and Logs",
+  "schemaVersion": 39,
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "refresh": "10s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Failed requests and errors",
+      "type": "logs",
+      "datasource": {
+        "type": "loki",
+        "uid": "loki"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 14
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "{app=\"ai\"} |~ \"ERROR|-> [45][0-9]{2}\"",
+          "datasource": {
+            "type": "loki",
+            "uid": "loki"
+          }
+        }
+      ],
+      "options": {
+        "enableLogDetails": true,
+        "detailsMode": "sidebar",
+        "showTime": false,
+        "wrapLogMessage": false
+      }
+    },
+    {
+      "id": 2,
+      "title": "All requests",
+      "type": "logs",
+      "datasource": {
+        "type": "loki",
+        "uid": "loki"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 24,
+        "h": 14
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "{app=\"ai\"} |= \"request=\"",
+          "datasource": {
+            "type": "loki",
+            "uid": "loki"
+          }
+        }
+      ],
+      "options": {
+        "enableLogDetails": true,
+        "detailsMode": "sidebar",
+        "showTime": false,
+        "wrapLogMessage": false
+      }
+    }
+  ]
+}
