@@ -7,4 +7,5 @@ import com.dec.ai.service.dto.UserResponse;
 public interface AuthService {
     UserResponse register(AuthRequest request);
     AuthResponse login(AuthRequest request);
+    void logout(String email);
 }

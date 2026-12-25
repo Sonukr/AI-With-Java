@@ -7,6 +7,7 @@ import com.dec.ai.entity.Users;
 import com.dec.ai.repository.UsersRepository;
 import com.dec.ai.security.JwtService;
 import com.dec.ai.service.AuthService;
+import com.dec.ai.service.constants.UserStatus;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -31,7 +32,7 @@ public class AuthServiceImpl implements AuthService {
         user.setEmail(request.email());
         user.setPassword(passwords.encode(request.password()));
         users.save(user);
-        log.info("User registered, id={}", user.getId());
+        log.info("User registered, uuid={}", user.getUuid());
         return new UserResponse(user.getUuid(), user.getEmail(), user.getRole(), user.getStatus().name());
     }
 
@@ -39,9 +40,19 @@ public class AuthServiceImpl implements AuthService {
     public AuthResponse login(AuthRequest request) {
         Users user = users.findByEmail(request.email())
                 .filter(u -> passwords.matches(request.password(), u.getPassword()))
+                .filter(u -> u.getStatus() == UserStatus.ACTIVE)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.UNAUTHORIZED, "Invalid email or password"));
-        log.info("User logged in, id={}", user.getId());
+        log.info("User logged in, uuid={}", user.getUuid());
         return new AuthResponse(jwtService.createToken(user));
+    }
+
+    @Override
+    public void logout(String email) {
+        users.findByEmail(email).ifPresent(user -> {
+            user.setTokenVersion(user.getTokenVersion() + 1);
+            users.save(user);
+            log.info("User logged out, uuid={}", user.getUuid());
+        });
     }
 }

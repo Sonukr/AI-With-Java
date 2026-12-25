@@ -1,10 +1,13 @@
 package com.dec.ai.controller;
 
+import com.dec.ai.service.AuthService;
 import com.dec.ai.service.dto.AuthRequest;
 import com.dec.ai.service.dto.AuthResponse;
 import com.dec.ai.service.dto.UserResponse;
-import com.dec.ai.service.AuthService;
 import jakarta.validation.Valid;
+import java.security.Principal;
+import java.util.Map;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -24,5 +27,11 @@ public class AuthController {
     @PostMapping("/login")
     public ResponseEntity<AuthResponse> login(@Valid @RequestBody AuthRequest request) {
         return ResponseEntity.ok(authService.login(request));
+    }
+
+    @PostMapping("/logout")
+    public ResponseEntity<Map<String, String>>  logout(Principal principal) {
+        authService.logout(principal.getName());
+        return ResponseEntity.ok(Map.of("message", "Logged out successfully"));
     }
 }

@@ -29,4 +29,7 @@ public class Users {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private UserStatus status = UserStatus.ACTIVE;
+
+    @Column(name = "token_version", nullable = false)
+    private int tokenVersion = 0;
 }

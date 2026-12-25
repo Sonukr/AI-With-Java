@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="004-add-token-version" author="sonu">
+        <addColumn tableName="users">
+            <column name="token_version" type="int" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="004-drop-revoked-tokens" author="sonu">
+        <preConditions onFail="MARK_RAN">
+            <tableExists tableName="revoked_tokens"/>
+        </preConditions>
+        <dropTable tableName="revoked_tokens"/>
+    </changeSet>
+</databaseChangeLog>

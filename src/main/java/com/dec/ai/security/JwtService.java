@@ -24,6 +24,7 @@ public class JwtService {
         return Jwts.builder()
             .subject(user.getEmail())
             .claim("role", user.getRole())
+            .claim("ver", user.getTokenVersion())
             .issuedAt(new Date())
             .expiration(Date.from(Instant.now().plus(1, ChronoUnit.HOURS)))
             .signWith(key)
